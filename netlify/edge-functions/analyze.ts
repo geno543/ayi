@@ -1,5 +1,8 @@
-import type { Config } from "@netlify/functions";
+// Runs at the edge (Deno). Edge functions may wait up to 40 s for the AI,
+// where Netlify's free serverless functions stop at 10 s.
 import { analyze } from "../../shared/analyze.ts";
+
+declare const Netlify: { env: { get(name: string): string | undefined } };
 
 const MAX_BODY = 9 * 1024 * 1024;
 
@@ -17,7 +20,7 @@ export default async (req: Request) => {
   return Response.json(result, { status: result.ok ? 200 : result.status });
 };
 
-export const config: Config = {
+export const config = {
   path: "/api/analyze",
   // A class scanning at once is fine; a script hammering the free quota is not.
   rateLimit: { windowLimit: 30, windowSize: 60, aggregateBy: ["ip", "domain"] },

@@ -60,7 +60,13 @@ async function phone() {
   await page.getByRole("button", { name: "Back to my tray" }).click().catch(() => {});
   await page.waitForTimeout(500);
   await page.screenshot({ path: `${out}/10-dish-confirmed.png`, fullPage: true });
-  await page.getByRole("button", { name: /How to order/ }).click();
+  // a dish that fits, to show the order card
+  await page.locator(".tab").nth(1).click();
+  await page.getByLabel("Search dishes").fill("tomato and egg");
+  await page.locator(".row").first().click();
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `${out}/10b-dish-fits.png`, fullPage: true });
+  await page.getByRole("button", { name: /How to order/ }).first().click();
   await page.waitForTimeout(400);
   await page.getByRole("button", { name: /微辣/ }).click();
   await page.getByRole("button", { name: /打包/ }).click();

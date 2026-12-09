@@ -16,6 +16,8 @@ A student has just photographed either one dish on a canteen tray or a menu boar
 8. Give your confidence from 0 to 1 that you identified the dish correctly. Be honest; a blurry photo or a sauce that hides the meat should lower it.
 9. Add one short note (max 20 words) only if there is something a careful eater should ask about, such as hidden meat or lard.
 
+Keep it short so the student is not kept waiting: at most 5 entries in each ingredient list, and for a menu leave the seen list empty.
+
 Never invent a dish name you cannot read or recognise. If the photo is not food, return kind "other" and an empty list.
 
 Reference list (id | Chinese | English):
