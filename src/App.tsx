@@ -8,7 +8,6 @@ import { DishTray } from "./components/DishTray";
 import { Arrow, GitHub } from "./components/Icons";
 import { AskAyi, OrderSheet } from "./components/Sheets";
 import { Browse, Home, ProfileView } from "./components/Views";
-import { QrPanel } from "./components/QrPanel";
 
 const dishes = dishesJson as Dish[];
 const byId = new Map(dishes.map((d) => [d.id, d]));
@@ -186,7 +185,6 @@ export default function App() {
 
   return (
     <div className="layout">
-      <QrPanel />
       <div className="app">
         <header className="topbar">
           <button className="mark" onClick={() => goTab("home")} aria-label="Āyí, home">

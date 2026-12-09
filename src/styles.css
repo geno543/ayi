@@ -299,18 +299,9 @@ img { display: block; max-width: 100%; }
 .empty { text-align: center; padding: 40px 10px; color: var(--ink-2); }
 .error { margin-top: 16px; padding: 16px 18px; border-radius: 16px; background: var(--chilli-bg); color: var(--chilli-ink); font-weight: 600; }
 
-/* desktop: the projector view gets a side panel with the QR code */
-.side { display: none; }
+/* desktop: slightly larger text; the app stays one centred column */
 @media (min-width: 1100px) {
   body { font-size: 18px; }
-  .layout { display: grid; grid-template-columns: 1fr minmax(0, 560px) 1fr; gap: 48px; align-items: start; }
-  .side { display: block; position: sticky; top: 0; height: 100dvh; padding: 56px 0 48px 48px; justify-self: end; width: min(100%, 420px); }
-  .side h2 { font: 800 64px/0.92 var(--display); letter-spacing: -0.045em; margin: 0 0 18px; }
-  .side h2 em { font-style: normal; color: var(--chilli); }
-  .side p { font-size: 20px; color: var(--ink-2); max-width: 26ch; }
-  .qr { margin-top: 28px; background: #fff; border-radius: 22px; padding: 18px; width: 248px; box-shadow: 0 18px 40px -24px rgba(40,30,20,.5); }
-  .qr svg { width: 100%; height: auto; display: block; }
-  .qr small { display: block; text-align: center; font-weight: 700; margin-top: 10px; font-size: 15px; word-break: break-all; }
   .tabs { inset-inline: 0; }
 }
 
