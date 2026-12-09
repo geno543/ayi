@@ -5,7 +5,7 @@ import { profileSummary, useProfile } from "./lib/profile";
 import type { Dish, Reading } from "./lib/types";
 import { dishReading, judge, LEVEL_TEXT, toReading, type Answers } from "./lib/verdict";
 import { DishTray } from "./components/DishTray";
-import { Arrow } from "./components/Icons";
+import { Arrow, GitHub } from "./components/Icons";
 import { AskAyi, OrderSheet } from "./components/Sheets";
 import { Browse, Home, ProfileView } from "./components/Views";
 import { QrPanel } from "./components/QrPanel";
@@ -193,9 +193,14 @@ export default function App() {
             <span className="mark__word">Āyí</span>
             <span className="mark__plate" lang="zh-CN">阿姨</span>
           </button>
-          <button className="chip-me" onClick={() => goTab("me")} aria-label="Your food profile">
-            {profile.set ? summary.slice(0, 2).join(" · ") : "Set my diet"}
-          </button>
+          <div className="topbar__end">
+            <button className="chip-me" onClick={() => goTab("me")} aria-label="Your food profile">
+              {profile.set ? (summary.length > 2 ? `${summary[0]} +${summary.length - 2}` : summary[0]) : "Set my diet"}
+            </button>
+            <a className="gh" href="https://github.com/geno543/ayi" target="_blank" rel="noopener noreferrer" aria-label="Āyí on GitHub: give it a star" title="Give Āyí a star on GitHub">
+              <GitHub />
+            </a>
+          </div>
         </header>
 
         <main>{body}</main>

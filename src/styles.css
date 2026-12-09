@@ -55,17 +55,24 @@ img { display: block; max-width: 100%; }
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 18px 0 8px;
 }
-.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; background: none; border: 0; padding: 0; }
+.mark { flex: none; display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; background: none; border: 0; padding: 0; }
 .mark__word { font: 800 30px/1 var(--display); letter-spacing: -0.03em; }
 .mark__plate {
   font-family: var(--han); font-weight: 800; font-size: 15px; line-height: 1;
-  background: var(--chilli); color: #fff; padding: 6px 7px 6px 8px; border-radius: 6px; letter-spacing: 0.12em;
+  background: var(--chilli); color: #fff; padding: 6px 7px 6px 8px; border-radius: 6px; letter-spacing: 0.12em; white-space: nowrap;
 }
 .chip-me {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
   border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 14px; background: transparent;
-  font-weight: 600; font-size: 15px; max-width: 60%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-weight: 600; font-size: 15px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.topbar__end { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.gh {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--ink); background: var(--rice-2); text-decoration: none;
+}
+.gh svg { width: 24px; height: 24px; }
+.gh:hover { background: var(--ink); color: var(--rice); }
 
 /* bottom tabs: three canteen window plates */
 .tabs {
