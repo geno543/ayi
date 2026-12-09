@@ -9,8 +9,14 @@ function devApi(): Plugin {
     configureServer(server) {
       const env = loadEnv("development", process.cwd(), "GEMINI_");
       server.middlewares.use("/api/analyze", async (req, res) => {
+        if (req.method !== "POST") { res.statusCode = 405; res.end(); return; }
         const chunks: Buffer[] = [];
-        for await (const c of req) chunks.push(c as Buffer);
+        let size = 0;
+        for await (const c of req) {
+          size += (c as Buffer).length;
+          if (size > 9 * 1024 * 1024) { res.statusCode = 413; res.end(); return; }
+          chunks.push(c as Buffer);
+        }
         let body: unknown = null;
         try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { /* empty */ }
         const { analyze } = await server.ssrLoadModule("/shared/analyze.ts");
@@ -25,5 +31,4 @@ function devApi(): Plugin {
 
 export default defineConfig({
   plugins: [react(), devApi()],
-  server: { host: true },
 });
