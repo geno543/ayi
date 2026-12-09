@@ -311,3 +311,6 @@ img { display: block; max-width: 100%; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
   .shot--busy::after { top: 50%; }
 }
+
+/* Netlify injects a "Powered by Netlify" badge that sits on top of the tab bar. */
+#nl-badge-frame, iframe[id^="nl-badge"] { display: none !important; visibility: hidden !important; pointer-events: none !important; }
