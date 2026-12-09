@@ -28,7 +28,7 @@ const NAME: Record<Ingredient, string> = {
 const rank: Record<Level, number> = { fits: 0, ask: 1, no: 2 };
 
 /** Build what the app shows for one item from the model's reading and, when the match is trusted, the database. */
-export function toReading(item: AiItem, byId: Map<string, Dish>, index: number): Reading {
+export function toReading(item: AiItem, byId: Map<string, Dish>, index: number, kind: "dish" | "menu" | "other" = "dish"): Reading {
   const dish = item.matchedId ? byId.get(item.matchedId) : undefined;
   const trusted = dish && item.confidence >= 0.45;
   const contains: Reading["contains"] = {};
@@ -38,7 +38,8 @@ export function toReading(item: AiItem, byId: Map<string, Dish>, index: number):
       contains[k] = v === "yes" ? "yes" : v === "often" ? "maybe" : "no";
     }
     // What the camera actually sees can add to the recipe (an egg on top), never remove from it.
-    for (const k of keys) {
+    // A menu shows only a name, so there the model's flags are guesses and the list wins.
+    if (kind === "dish") for (const k of keys) {
       const f = item.flags[k];
       if (f === "yes" && contains[k] !== "yes") contains[k] = "yes";
       else if (f === "likely" && contains[k] === "no") contains[k] = "maybe";

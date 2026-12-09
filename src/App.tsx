@@ -82,7 +82,7 @@ export default function App() {
       if (!layers.current.length) push(() => { abortRef.current?.abort(); setScan(null); setOpen(null); });
       window.scrollTo({ top: 0 });
       const res = await analyzePhoto(img.data, ctl.signal);
-      const readings = res.items.map((it, i) => toReading(it, byId, i));
+      const readings = res.items.map((it, i) => toReading(it, byId, i, res.kind));
       setScan({ state: "done", preview, kind: res.kind, readings });
     } catch (e) {
       if ((e as Error)?.name === "AbortError") return;
