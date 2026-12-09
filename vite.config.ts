@@ -31,4 +31,5 @@ function devApi(): Plugin {
 
 export default defineConfig({
   plugins: [react(), devApi()],
+  server: { host: "127.0.0.1" },
 });
